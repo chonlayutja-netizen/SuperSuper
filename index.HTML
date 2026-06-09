@@ -1,295 +1,422 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Self Check-In</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
-  <style>
-    :root {
-      --primary-color: #ff6600; /* สีแสด */
-      --secondary-color: #1a1a1a; /* สีดำ */
-      --bg-color: #f4f4f9;
-      --card-bg: #ffffff;
-      --text-main: #333333;
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>คอมพิวเตออออออออร์ - ระบบสั่งอุปกรณ์คอมพิวเตอร์</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Prompt', sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      margin: 0;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 500px;
-      background: var(--card-bg);
-      border-radius: 12px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-      overflow: hidden;
-      margin-bottom: 20px;
-    }
-
-    .header {
-      background-color: var(--secondary-color);
-      color: white;
-      padding: 20px;
-      text-align: center;
-      border-bottom: 5px solid var(--primary-color);
-    }
-
-    .header h2 {
-      margin: 0;
-      font-weight: 600;
-      font-size: 1.5rem;
-    }
-
-    .header p {
-      margin: 5px 0 0 0;
-      font-size: 0.9rem;
-      color: #ccc;
-    }
-
-    .form-group {
-      padding: 15px 20px 5px 20px;
-    }
-
-    .form-group label {
-      display: block;
-      margin-bottom: 5px;
-      font-weight: 500;
-      color: var(--secondary-color);
-    }
-
-    .form-group input {
-      width: 100%;
-      padding: 10px;
-      border: 1px solid #ddd;
-      border-radius: 6px;
-      font-size: 1rem;
-      transition: border-color 0.3s;
-    }
-
-    .form-group input:focus {
-      outline: none;
-      border-color: var(--primary-color);
-      box-shadow: 0 0 5px rgba(255, 102, 0, 0.2);
-    }
-
-    .btn-container {
-      padding: 20px;
-      text-align: center;
-    }
-
-    .btn-submit {
-      background-color: var(--primary-color);
-      color: white;
-      border: none;
-      padding: 12px 0;
-      width: 100%;
-      font-size: 1.1rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-      transition: background-color 0.3s, transform 0.1s;
-    }
-
-    .btn-submit:hover {
-      background-color: #e65c00;
-    }
-
-    .btn-submit:active {
-      transform: scale(0.98);
-    }
-
-    .btn-submit:disabled {
-      background-color: #ccc;
-      cursor: not-allowed;
-    }
-
-    /* Logs Section */
-    .logs-container {
-      width: 100%;
-      max-width: 500px;
-    }
-
-    .log-card {
-      background: var(--card-bg);
-      border-left: 5px solid var(--primary-color);
-      border-radius: 8px;
-      padding: 15px;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-    }
-
-    .log-card h4 {
-      margin: 0 0 10px 0;
-      color: var(--secondary-color);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .log-badge {
-      background: #e8f5e9;
-      color: #2e7d32;
-      padding: 3px 8px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-    }
-
-    .log-detail {
-      margin: 5px 0;
-      font-size: 0.9rem;
-      color: #555;
-    }
-    
-    .loading-text {
-      display: none;
-      text-align: center;
-      color: var(--primary-color);
-      font-size: 0.9rem;
-      margin-bottom: 10px;
-    }
-  </style>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: radial-gradient(circle at center, #0b1528 0%, #020617 100%);
+        }
+        .glass-morphic {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+        .neon-glow {
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+        .neon-text {
+            text-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #020617; }
+        ::-webkit-scrollbar-thumb { background: #1e3a8a; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #3b82f6; }
+    </style>
 </head>
-<body>
+<body class="text-slate-200 min-h-screen pb-24">
 
-  <div class="container">
-    <div class="header">
-      <h2>ระบบเช็คชื่อเข้าเรียน</h2>
-      <p>Student Self Check-In</p>
-    </div>
-    
-    <form id="checkInForm">
-      <div class="form-group">
-        <label>ชื่อวิชา</label>
-        <input type="text" id="courseName" placeholder="เช่น การจัดการอุตสาหกรรม" required>
-      </div>
-      <div class="form-group">
-        <label>ชื่ออาจารย์ผู้สอน</label>
-        <input type="text" id="instructorName" placeholder="ระบุชื่ออาจารย์" required>
-      </div>
-      <div class="form-group">
-        <label>รหัสนักศึกษา</label>
-        <input type="text" id="studentId" placeholder="ระบุรหัสนักศึกษา" required>
-      </div>
-      <div class="form-group">
-        <label>ชื่อ-นามสกุล</label>
-        <input type="text" id="studentName" placeholder="ระบุชื่อ-นามสกุล ของตัวเอง" required>
-      </div>
-      <div class="form-group">
-        <label>ชั้น / ห้อง / เลขที่</label>
-        <input type="text" id="room" placeholder="เช่น ปี 3 ห้อง A เลขที่ 15" required>
-      </div>
-
-      <div class="btn-container">
-        <div class="loading-text" id="loadingText">กำลังบันทึกข้อมูลและดึงพิกัด...</div>
-        <button type="submit" class="btn-submit" id="submitBtn">กดเช็คชื่อเข้าเรียน</button>
-      </div>
-    </form>
-  </div>
-
-  <div class="logs-container" id="logsContainer">
+    <div class="relative w-full h-56 md:h-64 overflow-hidden border-b border-sky-500/30">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.Wi-gLY-LHBqnbMDTRC5bCQHaE8?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" 
+             alt="คอมพิวเตออออออออร์" class="w-full h-full object-cover opacity-60">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#020617] via-transparent to-transparent"></div>
+        <div class="absolute bottom-6 left-4 right-4 text-center md:text-left md:left-8">
+            <h1 class="text-3xl md:text-5xl font-extrabold text-sky-400 tracking-wider neon-text uppercase">
+                <i class="fa-solid fa-microchip mr-2 animate-pulse"></i>คอมพิวเตออออออออร์
+            </h1>
+            <p class="text-xs md:text-sm text-sky-300/80 mt-2">Next-Gen Computer Parts & Automation Order System</p>
+        </div>
     </div>
 
-  <script>
-    // =========================================================
-    // นำ URL ของ Web App ที่ได้จาก Google Apps Script มาใส่ที่นี่
-    // =========================================================
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxn0lb11Ry8YNvriGRzLZ1srrT_FqjF46_hPMjGlCFIFGxgqoPKuc9listwFZItTW_U/exec"; 
-    const form = document.getElementById('checkInForm');
-    const submitBtn = document.getElementById('submitBtn');
-    const loadingText = document.getElementById('loadingText');
-    const logsContainer = document.getElementById('logsContainer');
-
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      
-      // ล็อคปุ่มป้องกันการกดซ้ำ
-      submitBtn.disabled = true;
-      loadingText.style.display = 'block';
-
-      // 1. ดึงข้อมูลพิกัด (Geolocation)
-      let locationStr = 'ไม่สามารถดึงพิกัดได้';
-      try {
-        const position = await new Promise((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 });
-        });
-        const lat = position.coords.latitude.toFixed(6);
-        const lng = position.coords.longitude.toFixed(6);
-        // *หมายเหตุ: การคำนวณระยะห่างต้องมีพิกัดจุดศูนย์กลางของห้องเรียน หากยังไม่มีระบบจะแสดง Lat,Lng ปกติ
-        locationStr = `${lat}, ${lng} (ระยะห่าง: ยังไม่ได้ตั้งค่าพิกัดอ้างอิง)`; 
-      } catch (err) {
-        console.warn('Geolocation error:', err);
-      }
-
-      // 2. รวบรวมข้อมูลจากฟอร์ม
-      const payload = {
-        courseName: document.getElementById('courseName').value,
-        instructorName: document.getElementById('instructorName').value,
-        studentId: document.getElementById('studentId').value,
-        studentName: document.getElementById('studentName').value,
-        room: document.getElementById('room').value,
-        location: locationStr
-      };
-
-      // 3. ส่งข้อมูลไปยัง Google Apps Script
-      try {
-        const response = await fetch(SCRIPT_URL, {
-          method: 'POST',
-          mode: 'no-cors', // ใช้ no-cors เพื่อเลี่ยงปัญหา Cross-Origin จากฝั่ง Client
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify(payload)
-        });
-
-        // เนื่องจาก no-cors จะไม่คืนค่า body กลับมา เราจะถือว่าสำเร็จเมื่อ fetch ทำงานเสร็จ
-        const currentTime = new Date().toLocaleString('th-TH');
-        addLogCard(payload, currentTime);
+    <main class="max-w-6xl mx-auto px-4 mt-6 grid grid-cols-1 lg:grid-cols-3 gap-6">
         
-        // เคลียร์ฟอร์ม
-        form.reset();
-        alert('เช็คชื่อสำเร็จ!');
+        <div class="lg:col-span-2 space-y-8">
+            
+            <div class="glass-morphic rounded-2xl p-5 shadow-2xl">
+                <h2 class="text-lg font-semibold text-sky-400 mb-4 flex items-center">
+                    <i class="fa-solid fa-user-gear mr-2"></i> ข้อมูลผู้สั่งซื้อ
+                </h2>
+                <div>
+                    <label class="block text-xs text-sky-300 mb-1">ชื่อลูกค้า <span class="text-red-400">*</span></label>
+                    <input type="text" id="custName" placeholder="กรอกชื่อของคุณ" 
+                           class="w-full bg-slate-900/90 border border-slate-700 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-sky-400 transition">
+                </div>
+            </div>
 
-      } catch (error) {
-        console.error('Error:', error);
-        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง');
-      } finally {
-        submitBtn.disabled = false;
-        loadingText.style.display = 'none';
-      }
-    });
+            <div id="catalog" class="space-y-8">
+                </div>
+        </div>
 
-    // ฟังก์ชันสำหรับสร้างการ์ดแสดงประวัติ
-    function addLogCard(data, timeStr) {
-      const card = document.createElement('div');
-      card.className = 'log-card';
-      
-      card.innerHTML = `
-        <h4>${data.courseName} <span class="log-badge">สำเร็จ</span></h4>
-        <p class="log-detail"><strong>รหัส:</strong> ${data.studentId} | <strong>ชื่อ:</strong> ${data.studentName}</p>
-        <p class="log-detail"><strong>อาจารย์:</strong> ${data.instructorName} | <strong>ห้อง:</strong> ${data.room}</p>
-        <p class="log-detail"><strong>วัน-เวลา:</strong> ${timeStr}</p>
-        <p class="log-detail" style="font-size: 0.8rem; color: #888;"><strong>พิกัด:</strong> ${data.location}</p>
-      `;
-      
-      // แทรกการ์ดใหม่ไว้ด้านบนสุด
-      logsContainer.prepend(card);
-    }
-  </script>
+        <div class="lg:col-span-1">
+            <div class="glass-morphic rounded-2xl p-5 shadow-2xl sticky top-6 border border-sky-400/30">
+                <h2 class="text-xl font-bold text-sky-400 border-b border-slate-800 pb-3 flex justify-between items-center">
+                    <span><i class="fa-solid fa-cart-shopping mr-2"></i> ตะกร้าสินค้า</span>
+                    <span id="cartCount" class="bg-sky-500 text-slate-950 text-xs px-2.5 py-0.5 rounded-full font-bold">0</span>
+                </h2>
+
+                <div id="cartItems" class="divide-y divide-slate-800 max-h-64 overflow-y-auto my-4 pr-1">
+                    <p id="emptyCartText" class="text-center text-slate-500 py-8 text-sm">ยังไม่มีสินค้าในตะกร้า</p>
+                </div>
+
+                <div class="border-t border-slate-800 pt-4 space-y-2 text-sm">
+                    <div class="flex justify-between text-slate-400">
+                        <span>รวมเป็นเงิน</span>
+                        <span><span id="subtotalPrice">0</span> บาท</span>
+                    </div>
+                    <div class="flex justify-between text-slate-400">
+                        <span>ภาษี (VAT 7%)</span>
+                        <span><span id="vatPrice">0</span> บาท</span>
+                    </div>
+                    <div class="flex justify-between text-lg font-bold text-emerald-400 pt-2 border-t border-dashed border-slate-800">
+                        <span>ยอดสุทธิทั้งหมด</span>
+                        <span><span id="totalPrice">0</span> ฿</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 space-y-3">
+                    <button onclick="submitOrder()" id="btnSubmit"
+                            class="w-full bg-gradient-to-r from-sky-500 to-blue-600 text-slate-950 font-bold py-3 px-4 rounded-xl shadow-lg hover:from-sky-400 hover:to-blue-500 hover:scale-[1.02] active:scale-[0.98] transition cursor-pointer flex justify-center items-center gap-2 text-base">
+                        <i class="fa-solid fa-paper-plane"></i> สั่งซื้ออุปกรณ์และบันทึกข้อมูล
+                    </button>
+                    <button onclick="openReceiptModal()" id="btnPrint" disabled
+                            class="w-full bg-slate-800 border border-slate-700 text-slate-400 font-medium py-2.5 px-4 rounded-xl hover:bg-slate-700 hover:text-white transition cursor-not-allowed flex justify-center items-center gap-2 text-sm opacity-50">
+                        <i class="fa-solid fa-file-invoice-dollar"></i> แสดงใบเสร็จรับเงิน PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <div id="receiptModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex justify-center items-center p-4">
+        <div class="bg-white text-slate-900 rounded-2xl max-w-md w-full p-6 shadow-2xl relative flex flex-col max-h-[90vh]">
+            <button onclick="closeReceiptModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 text-xl">
+                <i class="fa-solid fa-circle-xmark"></i>
+            </button>
+            
+            <div id="receiptPDF" class="bg-white p-4 overflow-y-auto flex-1">
+                <div class="text-center border-b pb-4">
+                    <h3 class="text-xl font-bold text-slate-800 tracking-wider">ใบเสร็จรับเงิน / RECEIPT</h3>
+                    <p class="text-xs text-blue-600 font-bold uppercase mt-1">ร้าน คอมพิวเตออออออออร์</p>
+                    <p class="text-[10px] text-slate-500 mt-0.5">High-Performance Hardware Systems</p>
+                </div>
+                
+                <div class="my-4 text-xs space-y-1 text-slate-600">
+                    <div class="flex justify-between">
+                        <span><strong>ชื่อลูกค้า:</strong> <span id="rName">-</span></span>
+                        </div>
+                    <div class="flex justify-between">
+                        <span><strong>วันที่สั่งซื้อ:</strong> <span id="rDate">-</span></span>
+                        <span><strong>เลขที่สั่งซื้อ:</strong> <span id="rId">-</span></span>
+                    </div>
+                </div>
+
+                <table class="w-full text-left text-xs border-collapse">
+                    <thead>
+                        <tr class="border-b border-slate-300 text-slate-500">
+                            <th class="py-2">รายการอุปกรณ์</th>
+                            <th class="py-2 text-center">จำนวน</th>
+                            <th class="py-2 text-right">ราคา/หน่วย</th>
+                            <th class="py-2 text-right">รวม (บาท)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="receiptTableBody" class="divide-y divide-slate-100">
+                        </tbody>
+                </table>
+
+                <div class="border-t border-slate-300 pt-3 mt-3 text-xs space-y-1.5 align-right">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">รวมราคาอุปกรณ์:</span>
+                        <span id="rSubtotal">0.00</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">ภาษีมูลค่าเพิ่ม (VAT 7%):</span>
+                        <span id="rVat">0.00</span>
+                    </div>
+                    <div class="flex justify-between text-sm font-bold text-slate-800 pt-1.5 border-t">
+                        <span>ยอดชำระทั้งสิ้น:</span>
+                        <span>฿<span id="rTotal">0.00</span></span>
+                    </div>
+                </div>
+
+                <div class="text-center mt-6 border-t pt-4 border-dashed">
+                    <p class="text-[11px] font-medium text-slate-700">🙏 ขอบพระคุณที่เลือกใช้บริการ คอมพิวเตออออออออร์ 🙏</p>
+                    <p class="text-[9px] text-slate-400 mt-1">สินค้าจัดเตรียมและทดสอบระบบเรียบร้อยก่อนส่งมอบ</p>
+                </div>
+            </div>
+
+            <div class="mt-4 pt-3 border-t flex gap-2">
+                <button onclick="downloadPDF()" class="w-full bg-blue-600 text-white font-bold py-2.5 rounded-xl shadow-lg hover:bg-blue-700 transition flex justify-center items-center gap-2 text-sm cursor-pointer">
+                    <i class="fa-solid fa-file-pdf"></i> ดาวน์โหลดใบเสร็จ (PDF)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxn0lb11Ry8YNvriGRzLZ1srrT_FqjF46_hPMjGlCFIFGxgqoPKuc9listwFZItTW_U/exec";
+
+        const productsData = {
+            "CPU (หน่วยประมวลผลกลาง)": [
+                { id: "cpu_1", name: "Ryzen 5 5500", price: 3000, img: "https://cdn.cs.1worldsync.com/40/5a/405a0849-abcc-4728-9cac-4383b173650a.jpg" },
+                { id: "cpu_2", name: "Ryzen 5 5600", price: 3500, img: "https://www.techspot.com/images/products/2022/processors/amd/org/2022-11-19-product.jpg" },
+                { id: "cpu_3", name: "Ryzen 5 7500F", price: 4200, img: "https://tse4.mm.bing.net/th/id/OIP.5c9Cs-wO3QCT1oyrLYXU1gHaEO?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" },
+                { id: "cpu_4", name: "Ryzen 7 7800X3D", price: 12000, img: "https://tse3.mm.bing.net/th/id/OIP.bZKV9_nOH0PCMaCJ2xAU6QHaD4?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" },
+                { id: "cpu_5", name: "Ryzen 9 9800X3D", price: 25000, img: "https://tse1.mm.bing.net/th/id/OIP.CirjttQlm9fr-Ze10V4bKgHaHa?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" },
+                { id: "cpu_6", name: "Ryzen 3 3200G", price: 2600, img: "https://th.bing.com/th/id/R.65b04bf33d5fbb71f35e00c2bd43ee50?rik=TbEteRU33wonfg&pid=ImgRaw&r=0" },
+                { id: "cpu_7", name: "Ryzen 5 3600", price: 2800, img: "https://cdn.mos.cms.futurecdn.net/vGsWXZMtfiTh98C9byptok.jpg" }
+            ],
+            "GPU (การ์ดแสดงผลกราฟิก)": [
+                { id: "gpu_1", name: "RTX 5060 8GB", price: 10500, img: "https://tse1.mm.bing.net/th/id/OIP.6Shcig1Lgk3OJUOaLAh0VQHaHa?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" },
+                { id: "gpu_2", name: "RTX 5090 24GB", price: 150000, img: "https://www.zotac.com/download/files/styles/w1024/public/product_gallery/graphics_cards/05_188.jpg?itok=cqp72kFq" }
+            ],
+            "RAM (หน่วยความจำสำรองระบบ)": [
+                { id: "ram_1", name: "16GBx2 DDR4 2666", price: 3000, img: "https://down-th.img.susercontent.com/file/708c9a5c48abca4d0cdf841cbfd9bfa1" },
+                { id: "ram_2", name: "32GBx2 DDR4 3200", price: 5000, img: "https://m.media-amazon.com/images/I/91AaJxpi58L._AC_.jpg" },
+                { id: "ram_3", name: "32GBx2 DDR5 4800", price: 15000, img: "https://www.cdiscount.com/pdt2/0/u/5/1/700x700/ct2k16g48c40u5/rw/memoire-ram-crucial-kit-ddr5-4800-udimm-32-g.jpg" },
+                { id: "ram_4", name: "32GBx2 DDR5 5200", price: 18000, img: "https://tse1.mm.bing.net/th/id/OIP.JyYGqmxWWnCZ3kVRESDh3AHaFo?r=0&cb=thfvnextfalcon2&rs=1&pid=ImgDetMain&o=7&rm=3" },
+                { id: "ram_5", name: "32GBx2 DDR5 5600", price: 20000, img: "https://www.leoxia.co.th/wp-content/uploads/2025/02/A0155589OK_BIG_1-1.webp" }
+            ]
+        };
+
+        let cart = {};
+        let lastOrderedData = null;
+
+        function renderCatalog() {
+            const catalogDiv = document.getElementById("catalog");
+            catalogDiv.innerHTML = "";
+
+            for (const [category, items] of Object.entries(productsData)) {
+                let catHtml = `
+                    <div>
+                        <h3 class="text-xl font-bold text-sky-300 mb-4 flex items-center gap-2 border-b border-slate-800 pb-2">
+                            <span class="w-1 h-5 bg-sky-400 inline-block rounded-full"></span> ${category}
+                        </h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                `;
+
+                items.forEach(item => {
+                    catHtml += `
+                        <div class="glass-morphic rounded-2xl p-4 flex flex-col justify-between hover:border-sky-400/50 transition duration-300 group">
+                            <div class="relative w-full h-36 bg-slate-950/50 rounded-xl overflow-hidden mb-3 border border-slate-800">
+                                <img src="${item.img}" alt="${item.name}" class="w-full h-full object-contain p-2 group-hover:scale-110 transition duration-300">
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-slate-100 text-sm truncate">${item.name}</h4>
+                                <div class="flex justify-between items-center mt-3">
+                                    <span class="text-base font-extrabold text-sky-400">${item.price.toLocaleString()} ฿</span>
+                                    <button onclick="addToCart('${item.id}', '${item.name}', ${item.price})" 
+                                            class="bg-sky-950 hover:bg-sky-500 hover:text-slate-950 text-sky-400 font-bold px-3 py-1.5 rounded-lg text-xs transition duration-200 cursor-pointer flex items-center gap-1">
+                                        <i class="fa-solid fa-plus"></i> ใส่ตะกร้า
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                catHtml += `</div></div>`;
+                catalogDiv.innerHTML += catHtml;
+            }
+        }
+
+        function addToCart(id, name, price) {
+            if (cart[id]) {
+                cart[id].qty += 1;
+            } else {
+                cart[id] = { name, price, qty: 1 };
+            }
+            updateCartUI();
+        }
+
+        function changeQty(id, delta) {
+            if (!cart[id]) return;
+            cart[id].qty += delta;
+            if (cart[id].qty <= 0) {
+                delete cart[id];
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById("cartItems");
+            const emptyCartText = document.getElementById("emptyCartText");
+            
+            cartItemsContainer.innerHTML = "";
+            let subtotal = 0;
+            let totalItems = 0;
+
+            const cartKeys = Object.keys(cart);
+            if (cartKeys.length === 0) {
+                emptyCartText.classList.remove("hidden");
+                cartItemsContainer.appendChild(emptyCartText);
+            } else {
+                emptyCartText.classList.add("hidden");
+                cartKeys.forEach(id => {
+                    const item = cart[id];
+                    const itemTotal = item.price * item.qty;
+                    subtotal += itemTotal;
+                    totalItems += item.qty;
+
+                    const div = document.createElement("div");
+                    div.className = "py-3 flex justify-between items-center text-sm";
+                    div.innerHTML = `
+                        <div class="pr-2 max-w-[60%]">
+                            <p class="font-medium text-slate-200 truncate">${item.name}</p>
+                            <p class="text-xs text-sky-400">${item.price.toLocaleString()} ฿</p>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <div class="flex items-center bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+                                <button onclick="changeQty('${id}', -1)" class="px-2 py-1 text-slate-400 hover:bg-slate-800 transition"><i class="fa-solid fa-minus text-xs"></i></button>
+                                <span class="px-2 text-xs font-bold text-white w-6 text-center">${item.qty}</span>
+                                <button onclick="changeQty('${id}', 1)" class="px-2 py-1 text-slate-400 hover:bg-slate-800 transition"><i class="fa-solid fa-plus text-xs"></i></button>
+                            </div>
+                            <span class="font-semibold text-slate-300 text-xs w-16 text-right">${itemTotal.toLocaleString()} ฿</span>
+                        </div>
+                    `;
+                    cartItemsContainer.appendChild(div);
+                });
+            }
+
+            const vat = Math.round(subtotal * 0.07);
+            const total = subtotal + vat;
+
+            document.getElementById("cartCount").innerText = totalItems;
+            document.getElementById("subtotalPrice").innerText = subtotal.toLocaleString();
+            document.getElementById("vatPrice").innerText = vat.toLocaleString();
+            document.getElementById("totalPrice").innerText = total.toLocaleString();
+        }
+
+        // ปรับปรุงฟังก์ชันการส่งข้อมูล: ตัดเงื่อนไขและการส่งค่า tableNumber ออก
+        async function submitOrder() {
+            const name = document.getElementById("custName").value.trim();
+
+            if (!name) {
+                alert("❌ กรุณากรอกชื่อลูกค้าก่อนสั่งซื้อสินค้าครับ");
+                return;
+            }
+
+            const cartKeys = Object.keys(cart);
+            if (cartKeys.length === 0) {
+                alert("❌ ตะกร้าสินค้าของคุณว่างเปล่า โปรดเลือกอุปกรณ์ที่ต้องการก่อนครับ");
+                return;
+            }
+
+            let itemsSummary = cartKeys.map(id => `${cart[id].name} (${cart[id].qty} ชิ้น)`).join(", ");
+            let subtotal = cartKeys.reduce((sum, id) => sum + (cart[id].price * cart[id].qty), 0);
+            let vat = Math.round(subtotal * 0.07);
+            let total = subtotal + vat;
+
+            const orderId = "INV-" + Date.now().toString().slice(-6);
+
+            const payload = {
+                orderId: orderId,
+                customerName: name,
+                items: itemsSummary,
+                subtotal: subtotal,
+                vat: vat,
+                totalPrice: total
+            };
+
+            const btnSubmit = document.getElementById("btnSubmit");
+            const originalBtnText = btnSubmit.innerHTML;
+            btnSubmit.disabled = true;
+            btnSubmit.innerHTML = `<i class="fa-solid fa-spinner animate-spin"></i> กำลังส่งข้อมูลไปยังคลาวด์...`;
+
+            try {
+                const response = await fetch(WEB_APP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+
+                alert("🎉 บันทึกคำสั่งซื้อเรียบร้อย! ระบบทำการบันทึกข้อมูลของท่านเรียบร้อยแล้ว");
+                
+                lastOrderedData = { ...payload, cart: { ...cart }, date: new Date().toLocaleString("th-TH") };
+                
+                const btnPrint = document.getElementById("btnPrint");
+                btnPrint.disabled = false;
+                btnPrint.className = "w-full bg-emerald-600 text-slate-950 font-bold py-2.5 px-4 rounded-xl shadow-lg hover:from-emerald-500 hover:bg-emerald-500 hover:scale-[1.02] transition cursor-pointer flex justify-center items-center gap-2 text-sm";
+                
+                cart = {};
+                updateCartUI();
+                
+            } catch (error) {
+                console.error("Error submitting order:", error);
+                alert("❌ เกิดข้อผิดพลาดในระบบการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง");
+            } finally {
+                btnSubmit.disabled = false;
+                btnSubmit.innerHTML = originalBtnText;
+            }
+        }
+
+        function openReceiptModal() {
+            if (!lastOrderedData) return;
+
+            document.getElementById("rName").innerText = lastOrderedData.customerName;
+            document.getElementById("rDate").innerText = lastOrderedData.date;
+            document.getElementById("rId").innerText = lastOrderedData.orderId;
+
+            const tbody = document.getElementById("receiptTableBody");
+            tbody.innerHTML = "";
+
+            Object.keys(lastOrderedData.cart).forEach(id => {
+                const item = lastOrderedData.cart[id];
+                const tr = document.createElement("tr");
+                tr.className = "border-b border-slate-100 text-slate-700";
+                tr.innerHTML = `
+                    <td class="py-2.5 font-medium">${item.name}</td>
+                    <td class="py-2.5 text-center">${item.qty}</td>
+                    <td class="py-2.5 text-right">${item.price.toLocaleString()}.00</td>
+                    <td class="py-2.5 text-right font-semibold text-slate-900">${(item.price * item.qty).toLocaleString()}.00</td>
+                `;
+                tbody.appendChild(tr);
+            });
+
+            document.getElementById("rSubtotal").innerText = lastOrderedData.subtotal.toLocaleString() + ".00";
+            document.getElementById("rVat").innerText = lastOrderedData.vat.toLocaleString() + ".00";
+            document.getElementById("rTotal").innerText = lastOrderedData.totalPrice.toLocaleString() + ".00";
+
+            document.getElementById("receiptModal").classList.remove("hidden");
+        }
+
+        function closeReceiptModal() {
+            document.getElementById("receiptModal").className = "fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex justify-center items-center p-4";
+        }
+
+        function downloadPDF() {
+            const element = document.getElementById("receiptPDF");
+            const opt = {
+                margin:       10,
+                filename:     `Receipt-${lastOrderedData.orderId}.pdf`,
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+
+        window.onload = renderCatalog;
+    </script>
 </body>
 </html>
