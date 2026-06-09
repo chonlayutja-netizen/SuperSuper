@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Self Check-In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --primary-color: #ff6600; /* สีแสด */
+      --secondary-color: #1a1a1a; /* สีดำ */
+      --bg-color: #f4f4f9;
+      --card-bg: #ffffff;
+      --text-main: #333333;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Prompt', sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: var(--card-bg);
+      border-radius: 12px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .header {
+      background-color: var(--secondary-color);
+      color: white;
+      padding: 20px;
+      text-align: center;
+      border-bottom: 5px solid var(--primary-color);
+    }
+
+    .header h2 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 1.5rem;
+    }
+
+    .header p {
+      margin: 5px 0 0 0;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .form-group {
+      padding: 15px 20px 5px 20px;
+    }
+
+    .form-group label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: 500;
+      color: var(--secondary-color);
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      font-size: 1rem;
+      transition: border-color 0.3s;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary-color);
+      box-shadow: 0 0 5px rgba(255, 102, 0, 0.2);
+    }
+
+    .btn-container {
+      padding: 20px;
+      text-align: center;
+    }
+
+    .btn-submit {
+      background-color: var(--primary-color);
+      color: white;
+      border: none;
+      padding: 12px 0;
+      width: 100%;
+      font-size: 1.1rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background-color: #e65c00;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    .btn-submit:disabled {
+      background-color: #ccc;
+      cursor: not-allowed;
+    }
+
+    /* Logs Section */
+    .logs-container {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .log-card {
+      background: var(--card-bg);
+      border-left: 5px solid var(--primary-color);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    }
+
+    .log-card h4 {
+      margin: 0 0 10px 0;
+      color: var(--secondary-color);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .log-badge {
+      background: #e8f5e9;
+      color: #2e7d32;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+    }
+
+    .log-detail {
+      margin: 5px 0;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    
+    .loading-text {
+      display: none;
+      text-align: center;
+      color: var(--primary-color);
+      font-size: 0.9rem;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h2>ระบบเช็คชื่อเข้าเรียน</h2>
+      <p>Student Self Check-In</p>
+    </div>
+    
+    <form id="checkInForm">
+      <div class="form-group">
+        <label>ชื่อวิชา</label>
+        <input type="text" id="courseName" placeholder="เช่น การจัดการอุตสาหกรรม" required>
+      </div>
+      <div class="form-group">
+        <label>ชื่ออาจารย์ผู้สอน</label>
+        <input type="text" id="instructorName" placeholder="ระบุชื่ออาจารย์" required>
+      </div>
+      <div class="form-group">
+        <label>รหัสนักศึกษา</label>
+        <input type="text" id="studentId" placeholder="ระบุรหัสนักศึกษา" required>
+      </div>
+      <div class="form-group">
+        <label>ชื่อ-นามสกุล</label>
+        <input type="text" id="studentName" placeholder="ระบุชื่อ-นามสกุล ของตัวเอง" required>
+      </div>
+      <div class="form-group">
+        <label>ชั้น / ห้อง / เลขที่</label>
+        <input type="text" id="room" placeholder="เช่น ปี 3 ห้อง A เลขที่ 15" required>
+      </div>
+
+      <div class="btn-container">
+        <div class="loading-text" id="loadingText">กำลังบันทึกข้อมูลและดึงพิกัด...</div>
+        <button type="submit" class="btn-submit" id="submitBtn">กดเช็คชื่อเข้าเรียน</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="logs-container" id="logsContainer">
+    </div>
+
+  <script>
+    // =========================================================
+    // นำ URL ของ Web App ที่ได้จาก Google Apps Script มาใส่ที่นี่
+    // =========================================================
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxn0lb11Ry8YNvriGRzLZ1srrT_FqjF46_hPMjGlCFIFGxgqoPKuc9listwFZItTW_U/exec"; 
+    const form = document.getElementById('checkInForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const loadingText = document.getElementById('loadingText');
+    const logsContainer = document.getElementById('logsContainer');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      
+      // ล็อคปุ่มป้องกันการกดซ้ำ
+      submitBtn.disabled = true;
+      loadingText.style.display = 'block';
+
+      // 1. ดึงข้อมูลพิกัด (Geolocation)
+      let locationStr = 'ไม่สามารถดึงพิกัดได้';
+      try {
+        const position = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 10000 });
+        });
+        const lat = position.coords.latitude.toFixed(6);
+        const lng = position.coords.longitude.toFixed(6);
+        // *หมายเหตุ: การคำนวณระยะห่างต้องมีพิกัดจุดศูนย์กลางของห้องเรียน หากยังไม่มีระบบจะแสดง Lat,Lng ปกติ
+        locationStr = `${lat}, ${lng} (ระยะห่าง: ยังไม่ได้ตั้งค่าพิกัดอ้างอิง)`; 
+      } catch (err) {
+        console.warn('Geolocation error:', err);
+      }
+
+      // 2. รวบรวมข้อมูลจากฟอร์ม
+      const payload = {
+        courseName: document.getElementById('courseName').value,
+        instructorName: document.getElementById('instructorName').value,
+        studentId: document.getElementById('studentId').value,
+        studentName: document.getElementById('studentName').value,
+        room: document.getElementById('room').value,
+        location: locationStr
+      };
+
+      // 3. ส่งข้อมูลไปยัง Google Apps Script
+      try {
+        const response = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors', // ใช้ no-cors เพื่อเลี่ยงปัญหา Cross-Origin จากฝั่ง Client
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        // เนื่องจาก no-cors จะไม่คืนค่า body กลับมา เราจะถือว่าสำเร็จเมื่อ fetch ทำงานเสร็จ
+        const currentTime = new Date().toLocaleString('th-TH');
+        addLogCard(payload, currentTime);
+        
+        // เคลียร์ฟอร์ม
+        form.reset();
+        alert('เช็คชื่อสำเร็จ!');
+
+      } catch (error) {
+        console.error('Error:', error);
+        alert('เกิดข้อผิดพลาดในการเชื่อมต่อ กรุณาลองใหม่อีกครั้ง');
+      } finally {
+        submitBtn.disabled = false;
+        loadingText.style.display = 'none';
+      }
+    });
+
+    // ฟังก์ชันสำหรับสร้างการ์ดแสดงประวัติ
+    function addLogCard(data, timeStr) {
+      const card = document.createElement('div');
+      card.className = 'log-card';
+      
+      card.innerHTML = `
+        <h4>${data.courseName} <span class="log-badge">สำเร็จ</span></h4>
+        <p class="log-detail"><strong>รหัส:</strong> ${data.studentId} | <strong>ชื่อ:</strong> ${data.studentName}</p>
+        <p class="log-detail"><strong>อาจารย์:</strong> ${data.instructorName} | <strong>ห้อง:</strong> ${data.room}</p>
+        <p class="log-detail"><strong>วัน-เวลา:</strong> ${timeStr}</p>
+        <p class="log-detail" style="font-size: 0.8rem; color: #888;"><strong>พิกัด:</strong> ${data.location}</p>
+      `;
+      
+      // แทรกการ์ดใหม่ไว้ด้านบนสุด
+      logsContainer.prepend(card);
+    }
+  </script>
+</body>
+</html>
